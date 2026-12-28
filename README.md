@@ -386,7 +386,6 @@ sshscope/
 │   └── test_vuln_db.py
 ├── .gitignore
 ├── CHANGELOG.md
-├── SECURITY_AUDIT.md
 ├── README.md
 ├── LICENSE
 └── pyproject.toml
