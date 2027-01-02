@@ -15,7 +15,7 @@ Unlike traditional port and service discovery workflows, it focuses on the secur
 
 ## Version
 
-**Current release: 1.0.1**
+**Current release: 1.0.2**
 
 ## Key Features
 
@@ -145,7 +145,7 @@ python -m pip install '.[dev]'
 
 ## Local SSH Vulnerability Database
 
-SSHScope 1.0.1 maintains a local SQLite cache containing SSH-related vulnerability records from NVD and OSV. The database is stored outside the source tree:
+SSHScope 1.0.2 maintains a local SQLite cache containing SSH-related vulnerability records from NVD and OSV. The database is stored outside the source tree:
 
 - Linux: `~/.local/share/sshscope/vulnerabilities.sqlite3`
 - Windows: `%LOCALAPPDATA%\\SSHScope\\vulnerabilities.sqlite3`

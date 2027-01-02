@@ -233,21 +233,20 @@ def _evaluate_kex(
             informational.append(algorithm)
             continue
 
+        # Every cryptographic KEX, including hybrid KEX, is evaluated
+        # through the same central knowledge-base policy.
+        finding = _make_finding("kex", algorithm)
+        findings.append(finding)
+
         if normalized in hybrid_names:
             hybrid.append(algorithm)
             continue
 
-        details = classify_details("kex", algorithm)
-
-        if details["known"]:
+        if finding["known"]:
             classical.append(algorithm)
         else:
             unknown.append(algorithm)
 
-        finding = _make_finding("kex", algorithm)
-
-        if finding["classification"] != "INFORMATIVO":
-            findings.append(finding)
 
     # Fail-closed PQC strict decision.
     hybrid_only = bool(hybrid) and not classical and not unknown

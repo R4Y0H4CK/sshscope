@@ -96,7 +96,7 @@ def _connect() -> sqlite3.Connection:
 
 def _http_bytes(url: str, timeout: float = HTTP_TIMEOUT) -> bytes:
     headers = {
-        "User-Agent": "SSHScope/1.0.1 (local vulnerability database)",
+        "User-Agent": "SSHScope/1.0.2 (local vulnerability database)",
         "Accept": "application/json,text/csv,application/zip,*/*",
     }
     api_key = os.environ.get("NVD_API_KEY")
@@ -138,7 +138,7 @@ def _http_bytes(url: str, timeout: float = HTTP_TIMEOUT) -> bytes:
 def _download_archive(url: str) -> Path:
     """Stream an OSV ecosystem archive to disk to avoid holding ZIPs in RAM."""
     request = urllib.request.Request(url, headers={
-        "User-Agent": "SSHScope/1.0.1 (local vulnerability database)",
+        "User-Agent": "SSHScope/1.0.2 (local vulnerability database)",
         "Accept": "application/zip,application/octet-stream",
     })
     fd, filename = tempfile.mkstemp(prefix="sshscope-osv-", suffix=".zip")

@@ -13,7 +13,7 @@ from .sshprobe import probe_ssh, SSHProbeError
 from .handshake import verify_handshake, HandshakeError
 from .policy import evaluate, classify_rsa_dh_modulus_bits
 from .cve import collect_cve_data
-from .report import render_console, write_reports, supports_color
+from .report import render_console, render_startup_banner, write_reports, supports_color
 from .i18n import (
     DEFAULT_LANGUAGE,
     SUPPORTED_LANGUAGES,
@@ -257,9 +257,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     print(
-        f"SSHScope {__version__} — "
-        f"{_tr('authorized_only', args.lang)}"
+        render_startup_banner(
+            __version__,
+            args.target,
+            args.port,
+            color=supports_color(),
+        )
     )
+    print(f"{_tr('authorized_only', args.lang)}")
     try:
         probe = probe_ssh(args.target, args.port, args.timeout)
     except (OSError, SSHProbeError) as exc:

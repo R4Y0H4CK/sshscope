@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 — 2027-01-01
+
+- Fixed general cryptographic evaluation of advertised hybrid post-quantum KEX algorithms.
+- All advertised cryptographic KEX algorithms now receive individual classifications and justifications, including approved hybrid KEX algorithms.
+- Preserved independent post-quantum assessment and the distinction between advertised capabilities and verified negotiation.
+- Improved terminal startup banner presentation.
+- Validated against 205 automated tests.
+
 ## 1.0.1 — 2026-12-26
 
 - Rebranded the distribution, Python namespace and executable as `sshscope` / `SSHScope`; version `1.0.1`.

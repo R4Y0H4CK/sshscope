@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sshscope"
-version = "1.0.1"
+version = "1.0.2"
 description = "SSHScope — SSH Cryptographic, CVE & Post-Quantum Security Auditor"
 readme = "README.md"
 requires-python = ">=3.10"

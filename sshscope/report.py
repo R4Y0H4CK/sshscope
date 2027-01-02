@@ -293,6 +293,33 @@ def _render_banner_assessment(
     ]
 
 
+def render_startup_banner(
+    version: str,
+    target: str,
+    port: int = 22,
+    color: bool = False,
+) -> str:
+    """Render a compact SSHScope identity banner before an audit starts."""
+    accent = "\033[38;5;80m"
+    muted = "\033[38;5;245m"
+    reset = RESET
+    brand = "SSHScope"
+    tagline = "SSH CRYPTOGRAPHIC  |  CVE  |  POST-QUANTUM SECURITY"
+
+    if color:
+        brand = f"{accent}{brand}{reset}"
+        tagline = f"{muted}{tagline}{reset}"
+
+    rule = "─" * 66
+    return "\n".join(
+        (
+            f"{brand}  v{version}",
+            f"{tagline}",
+            f"{rule}",
+        )
+    )
+
+
 def render_console(
     data: dict,
     color: bool = False,
@@ -308,13 +335,11 @@ def render_console(
     posture = str(evaluation.get("posture", "NOT EVALUATED"))
 
     lines = [
-        "=" * 76,
-        "                     SSH SCOPE by R4Y0H4CK",
-        "=" * 76,
+        f"SSH SECURITY ASSESSMENT",
+        "─" * 76,
         f"TARGET       : {data.get('target', 'Unknown')}:{data.get('port', 22)}",
         f"BANNER       : {data.get('banner') or 'Unavailable'}",
         f"POSTURE      : {_colorize(posture, CLASSIFICATION_COLORS.get(posture.upper()), color)}",
-        f"VERSION      : {data.get('version', 'Unknown')}",
         f"GENERATED    : {data.get('generated_at', 'Unknown')}",
         "",
         _tr(
@@ -1087,9 +1112,15 @@ def _render_html(
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}}
 main{{max-width:1280px;margin:32px auto;padding:0 20px}}
-header{{background:#0f172a;color:#fff;padding:28px;border-radius:14px}}
-h1{{margin:0 0 8px;font-size:28px}}
-header p{{margin:4px 0;color:#cbd5e1;overflow-wrap:anywhere}}
+header{{background:#111c27;color:#f1f5f9;padding:28px 30px;border:1px solid #263746;border-radius:12px}}
+.brand-row{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:5px}}
+.brand-row h1{{margin:0;font-size:34px;letter-spacing:-.045em;font-weight:700}}
+.brand-byline{{color:#91a3b2;font-size:14px;letter-spacing:.04em}}
+.header-subtitle{{margin:5px 0 18px;color:#9fb0bd;font-size:15px;letter-spacing:.075em;text-transform:uppercase}}
+.capabilities{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}}
+.capability{{display:inline-block;padding:6px 10px;border:1px solid #42616b;border-radius:5px;color:#a9deda;font-size:12px;letter-spacing:.035em}}
+.header-meta{{border-top:1px solid #2b3d4b;padding-top:13px}}
+header p{{margin:6px 0;color:#d1dbe4;overflow-wrap:anywhere;font-size:14px;line-height:1.7}}
 h2{{font-size:20px;margin:0 0 16px}}
 h3{{font-size:16px;margin:18px 0 8px}}
 section{{background:var(--panel);padding:22px;margin:18px 0;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px #0f172a0a}}
@@ -1189,17 +1220,28 @@ footer{{color:var(--muted);font-size:12px;padding:8px 0 32px}}
 main{{padding:0 10px}}
 section{{padding:14px;overflow-x:auto}}
 table{{min-width:720px}}
-header{{padding:20px}}
+header{{padding:22px 20px}} .brand-row h1{{font-size:30px}}
 }}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>SSHScope</h1> <h3>by R4Y0H4CK - Offensive Cybersecurity</h3>
+<div class="brand-row">
+  <h1>SSHScope</h1>
+  <span class="brand-byline">by r4y0h4ck</span>
+</div>
+<p class="header-subtitle">SSH Cryptographic, CVE &amp; Post-Quantum Security Auditor</p>
+<div class="capabilities" aria-label="Audit capabilities">
+  <span class="capability">CRYPTOGRAPHIC ANALYSIS</span>
+  <span class="capability">CVE ASSESSMENT</span>
+  <span class="capability">POST-QUANTUM SECURITY</span>
+</div>
+<div class="header-meta">
 <p><strong>{_html_escape(tr('target', 'Target'))}:</strong> {_html_escape(data.get('target'))}:{_html_escape(data.get('port', 22))}</p>
 <p><strong>{_html_escape(tr('banner', 'Banner'))}:</strong> {_html_escape(data.get('banner'))}</p>
 <p><strong>{_html_escape(tr('generated', 'Generated'))}:</strong> {_html_escape(data.get('generated_at'))} · <strong>{_html_escape(tr('version', 'Version'))}:</strong> {_html_escape(data.get('version'))}</p>
+</div>
 </header>
 
 <div class="grid">{summary_html}</div>
